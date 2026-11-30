@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Qualipet – Ihre Wochenaktionen</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f2f5f1; color:#23372f; font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse:collapse; background-color:#f2f5f1;">
+    <tr><td align="center" style="padding:30px 12px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="600" style="width:100%; max-width:600px; border-collapse:collapse; background-color:#ffffff;">
+        <tr>
+          <td style="padding:18px 28px; background-color:#124b3d; color:#ffffff; font-size:22px; font-weight:bold; letter-spacing:0.4px;">
+            QUALIPET <span style="font-size:11px; font-weight:normal; letter-spacing:1.5px; color:#d5e7df;">WOCHENAKTIONEN</span>
+          </td>
+        </tr>
+        <tr><td style="padding:0;">
+          <img src="{{HEADER_BILD_PFAD}}" width="600" height="190" alt="Haustiere und Tierzubehör – Titelbild der Wochenaktionen" style="display:block; width:100%; height:auto; border:0; color:#124b3d; background-color:#dce9e2;" />
+        </td></tr>
+        <tr><td style="padding:26px 28px 8px 28px; font-size:15px; line-height:1.7;">
+          <p style="margin:0 0 8px; font-size:24px; line-height:1.25; color:#124b3d; font-weight:bold;">Gute Angebote für Ihre Lieblinge</p>
+          <p style="margin:0 0 14px;">Guten Tag {{NAME}}</p>
+          <p style="margin:0;">Passend zu Ihren Interessen haben wir diese Aktionen für Sie zusammengestellt.</p>
+        </td></tr>
+        <tr><td style="padding:12px 28px 18px 28px;">
+          <!-- Hier werden für jedes Interesse die Tierarten-Abschnitte nacheinander eingefügt. -->
+          {{NEWSLETTER_INHALT}}
+        </td></tr>
+        <tr><td style="padding:6px 28px 26px 28px; font-size:14px; line-height:1.7;">
+          <p style="margin:0 0 4px;">Viel Freude beim Entdecken!</p>
+          <p style="margin:0; font-weight:bold; color:#124b3d;">Ihr Qualipet-Team</p>
+        </td></tr>
+        <tr><td style="background-color:#edf3ee; padding:16px 28px; font-size:11px; line-height:1.6; color:#52695d;">
+          Diese HTML-Datei simuliert eine E-Mail an <strong>{{EMAIL}}</strong>.<br>
+          Übungsmaterial mit erfundenen Angeboten – kein echter Newsletter-Versand.
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>
