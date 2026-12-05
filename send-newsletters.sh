@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-CUSTOMERS_CSV="${CUSTOMERS_CSV:-/srv/marketing/customers/kontakte.csv}"
-NEWSLETTER_DIR="${NEWSLETTER_DIR:-/srv/marketing/newsletters}"
-OUTBOX_DIR="${OUTBOX_DIR:-/srv/marketing/outbox}"
-LOG_DIR="${LOG_DIR:-/var/log/marketing}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+CUSTOMERS_CSV="${CUSTOMERS_CSV:-$SCRIPT_DIR/customers/kontakte.csv}"
+NEWSLETTER_DIR="${NEWSLETTER_DIR:-$SCRIPT_DIR/newsletters}"
+OUTBOX_DIR="${OUTBOX_DIR:-$SCRIPT_DIR/outbox}"
+LOG_DIR="${LOG_DIR:-$SCRIPT_DIR/logs}"
 LOG_FILE="${LOG_FILE:-$LOG_DIR/sending-newsletters-log.txt}"
 CARE_REPORT="${CARE_REPORT:-$LOG_DIR/customer-care-report.txt}"
 

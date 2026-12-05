@@ -10,6 +10,8 @@
 
 ## Verzeichnisstruktur auf Linux
 
+Für den lokalen Test liegen Kundendatei und Vorlagen im Projekt. Das Skript legt `outbox/` und `logs/` direkt neben sich an. Auf dem Qualipet-Server können die Pfade wie im Auftrag beschrieben über Umgebungsvariablen auf die Service-Verzeichnisse gesetzt werden.
+
 ```text
 /srv/marketing/
 ├── customers/
@@ -41,11 +43,21 @@ Zusätzliche Laufzeitdateien sind die je Kunde erzeugte Newsletter-Datei, die Ve
 Das Skript `send-newsletters.sh` ist für Bash auf Linux ausgelegt und versendet keine E-Mails. Es erzeugt pro Kunde genau eine HTML-Nachricht als `<vorname-nachname>.txt`. Gültige Angebote werden anhand des Gültigkeitsdatums eingefügt. Ein bereits vorhandenes Ziel wird nicht überschrieben. Das Skript benötigt Bash, GNU `date`, `iconv`, `sed`, `tr` und übliche GNU/Linux-Dateiwerkzeuge.
 
 ```bash
-chmod +x send-newsletters.sh
-sudo ./send-newsletters.sh
+cd ~/Newsletter_M122/bereitstellung
+bash ./send-newsletters.sh
 ```
 
-Es erwartet die obigen festen Service-Pfade. Zum Testen dürfen die Pfade mit Umgebungsvariablen überschrieben werden, zum Beispiel `CUSTOMERS_CSV`, `NEWSLETTER_DIR`, `OUTBOX_DIR`, `LOG_DIR`, `LOG_FILE` und `CARE_REPORT`. Das Skript muss unter dem ausführenden Konto die Outbox und Logs beschreiben können. Es beendet sich mit Status `1`, wenn mindestens ein Datensatz nicht verarbeitet werden konnte; andere Kunden werden soweit möglich weiterverarbeitet.
+Standardmässig liest es `customers/kontakte.csv` und die Vorlagen aus `newsletters/` relativ zum Skript. Es erstellt `outbox/` und `logs/` neben dem Skript. Darin liegen die simulierten Newsletter, `sending-newsletters-log.txt` und `customer-care-report.txt`. Für den lokalen Test ist kein `sudo` nötig.
+
+Mit `find outbox -maxdepth 1 -type f -name '*.txt' | wc -l` lässt sich die Anzahl der erzeugten Newsletter prüfen. Mit den gelieferten Kundendaten sollte ein fehlerfreier Durchlauf 52 Dateien erstellen. Eine einzelne Ausgabedatei kann beispielsweise mit `less outbox/lena-schneider.txt` geöffnet werden; sie enthält HTML, obwohl ihre Dateiendung `.txt` ist. Logs prüft man mit `tail -n 10 logs/sending-newsletters-log.txt` und `cat logs/customer-care-report.txt`.
+
+Ein vorhandener Newsletter wird absichtlich nicht überschrieben. Für einen erneuten Test kann ein neuer Ausgabeordner angegeben werden, zum Beispiel:
+
+```bash
+OUTBOX_DIR="$PWD/outbox-test-2" bash ./send-newsletters.sh
+```
+
+Die Logdateien bleiben weiterhin unter `logs/`. Für die Serverinstallation können Pfade mit `CUSTOMERS_CSV`, `NEWSLETTER_DIR`, `OUTBOX_DIR`, `LOG_DIR`, `LOG_FILE` und `CARE_REPORT` überschrieben werden, beispielsweise auf die Service-Verzeichnisse aus der Aufgabenstellung. Das Skript beendet sich mit Status `1`, wenn ein Fehler protokolliert wurde; andere Datensätze werden soweit möglich weiterverarbeitet.
 
 ## Auftrag 3: Fehlerbehandlung und Vorführung
 

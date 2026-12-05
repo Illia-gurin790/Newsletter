@@ -1,86 +1,71 @@
-# Running the Newsletter Script
+# Running the Newsletter Script in Ubuntu
 
-Follow these steps on Windows using WSL. The script runs in Linux, not directly in PowerShell, and you do not need `sudo` for this test setup.
+The script now finds the project inputs relative to itself. It creates the `outbox/` and `logs/` folders in the same project folder as `send-newsletters.sh`. No `sudo` is needed for this local run.
 
-## 1. Open Ubuntu in WSL
+## 1. Open the project folder
 
-In PowerShell, run:
-
-```powershell
-wsl -d Ubuntu
-```
-
-Press Enter. Continue with the remaining commands in the Ubuntu terminal.
-
-## 2. Check that the project files are accessible
-
-The project is stored on the Windows drive. In Ubuntu, set the project path and list its files:
+In the Ubuntu terminal, run:
 
 ```bash
-BASE=/mnt/c/Users/TAAGUIL3/develop/Bash_Newsletter/bereitstellung
-ls "$BASE"
+cd ~/Newsletter_M122/bereitstellung
 ```
 
-You should see folders such as `customers` and `newsletters`, and the `send-newsletters.sh` script. If not, check that the Windows folder path is correct.
-
-## 3. Create a fresh output and log folder
-
-This makes a uniquely named folder for this run, so existing newsletter files will not cause overwrite errors:
+Check that you are in the right place and that the files are there:
 
 ```bash
-RUN="$HOME/qualipet-run-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$RUN/outbox" "$RUN/logs"
+pwd
+ls
 ```
 
-## 4. Set the input and output paths
+You should see `send-newsletters.sh`, `customers`, and `newsletters`. If `cd` reports that the folder does not exist, check the exact folder name with `ls ~/Newsletter_M122`.
 
-Run these commands in the same Ubuntu terminal:
+## 2. Run the script
 
 ```bash
-export CUSTOMERS_CSV="$BASE/customers/kontakte.csv"
-export NEWSLETTER_DIR="$BASE/newsletters"
-export OUTBOX_DIR="$RUN/outbox"
-export LOG_DIR="$RUN/logs"
+bash ./send-newsletters.sh
 ```
 
-The script reads the customer list and newsletter templates from the project. It writes generated newsletters and logs to the fresh folder under your WSL home directory.
+The script reads `customers/kontakte.csv` and the templates in `newsletters/`. It does not send email. It writes one HTML newsletter per customer as a `.txt` file in `outbox/` and records the run in `logs/`.
 
-## 5. Run the script
-
-```bash
-bash "$BASE/send-newsletters.sh"
-```
-
-The script creates simulated newsletters only; it does not send real email. Each output file has a `.txt` extension but contains HTML.
-
-## 6. Check the results
+## 3. Check Auftrag 2 results
 
 Count the generated newsletter files:
 
 ```bash
-find "$OUTBOX_DIR" -maxdepth 1 -type f -name '*.txt' | wc -l
+find outbox -maxdepth 1 -type f -name '*.txt' | wc -l
 ```
 
-With the supplied customer list, a clean first run should produce `52`.
+With the supplied customer list, a successful run should create `52` files.
 
-View the end of the run log:
+Open one generated newsletter:
 
 ```bash
-tail -n 10 "$LOG_DIR/sending-newsletters-log.txt"
+less outbox/lena-schneider.txt
 ```
 
-View any Customer Care error report:
+Press `q` to exit `less`. Although the filename ends in `.txt`, the contents are HTML.
+
+View the sending log and Customer Care report:
 
 ```bash
-cat "$LOG_DIR/customer-care-report.txt"
+tail -n 10 logs/sending-newsletters-log.txt
+cat logs/customer-care-report.txt
 ```
 
-If there were no errors, the report may be empty.
+If there were no errors, the Customer Care report can be empty.
 
-## Run it again
+## 4. Run it a second time
 
-Repeat steps 3–6. Step 3 creates a new output folder each time. This matters because the script intentionally does not overwrite existing customer files.
+The script does not overwrite existing newsletters. To make a fresh set while keeping logs in the project's `logs/` folder, run:
 
-## Images
+```bash
+OUTBOX_DIR="$PWD/outbox-test-2" bash ./send-newsletters.sh
+```
 
-The supplied project does not include image files. Newsletters will still be generated, but images will not display until the referenced images are provided. Image paths are relative to the output folder: with the default server paths, place them under `/srv/marketing/newsletters/images/`. For the WSL test above, the corresponding location would be `$RUN/newsletters/images/`.
+## If something goes wrong
+
+- `No such file or directory`: check `pwd`, then make sure you ran `cd ~/Newsletter_M122/bereitstellung` and that the project files are listed by `ls`.
+- `Permission denied`: run it with `bash ./send-newsletters.sh`; this does not require the executable permission bit.
+- `Ausgabedatei existiert bereits`: the output folder already has that customer's file. Use a new folder as shown in step 4.
+
+The supplied project does not include image files. Newsletter files will still be created, but images will not display until the referenced images are added.
